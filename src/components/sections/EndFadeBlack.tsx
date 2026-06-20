@@ -11,7 +11,7 @@ export default function EndFadeBlack() {
   const [triggerFinalPhoto, setTriggerFinalPhoto] = useState(false);
   const [typewriterText, setTypewriterText] = useState("");
   
-  const fullText = "Everything I am today... is because you never stopped believing in me. Thank you, Papa. ❤️";
+  const fullText = "Everything I am today is because of you. Thank you, Papa. ❤️";
 
   useEffect(() => {
     // Intersection Observer to detect when the user has scrolled into the final climax section
