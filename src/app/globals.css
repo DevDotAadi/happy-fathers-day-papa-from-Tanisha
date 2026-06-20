@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-handwritten: "Caveat", cursive;
+  
+  --color-buttery: #FFF8DC;
+  --color-pastel-yellow: #FDF6C8;
+  --color-warm-cream: #FFFDF5;
+  --color-warm-brown: #8B5E3C;
+}
+
+html, body {
+  background-color: #FFFDF5; /* Default warm-cream */
+  color: #8B5E3C; /* Default warm-brown */
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #FFFDF5;
+}
+::-webkit-scrollbar-thumb {
+  background: #FDF6C8;
+  border-radius: 5px;
+  border: 2px solid #FFFDF5;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8B5E3C;
+}
+
+/* Base custom selection highlight */
+::selection {
+  background: #8B5E3C;
+  color: #FFFDF5;
+}
+
+/* Ken Burns effect */
+@keyframes kenburns {
+  0% {
+    transform: scale(1) translate(0, 0);
+  }
+  50% {
+    transform: scale(1.1) translate(-1%, -1%);
+  }
+  100% {
+    transform: scale(1) translate(0, 0);
+  }
+}
+
+.animate-kenburns {
+  animation: kenburns 20s ease-in-out infinite;
+}
+
+/* Soft pulse animation for the heart */
+@keyframes heartPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+.animate-heart-pulse {
+  animation: heartPulse 1.2s infinite ease-in-out;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+.animate-float-slow {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-medium {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Custom CSS doodle styles */
+.doodle-card {
+  box-shadow: 0 10px 30px -10px rgba(139, 94, 60, 0.1);
+  border: 2px solid rgba(139, 94, 60, 0.08);
+}
+
+/* Printing styles for PDF/Memory Booklet Download */
+@media print {
+  /* Hide interactive widgets, buttons, canvases, cursors, and games */
+  button, input, select, canvas, svg, 
+  .fixed, .sticky, [class*="Volume"], [class*="Confetti"],
+  .scavenger-hud, [class*="game-"], [class*="quiz-"], 
+  [class*="Game"], [class*="Quiz"], [class*="Scratch"], [class*="Jar"], [class*="Star"],
+  #heart-tracker, [id^="heart-"], .scroll-progress {
+    display: none !important;
+  }
+
+  /* Ensure pages flow and split cleanly */
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 12pt;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  section {
+    page-break-after: always;
+    page-break-inside: avoid;
+    padding: 1.5cm 0 !important;
+    background: transparent !important;
+    min-height: auto !important;
+  }
+}
+
